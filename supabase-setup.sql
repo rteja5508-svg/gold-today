@@ -36,20 +36,23 @@ end $$;
 drop trigger if exists quotes_flood_guard on public.quotes;
 create trigger quotes_flood_guard before insert on public.quotes for each row execute function public.quotes_flood_guard();
 
--- Top 3 shops in a city: lowest median making % over the last 7 days.
+-- Top 3 shops in a city: making charge furthest BELOW the usual for that item (coins ~2%, chains ~6%,
+-- plain jewellery ~10%, necklaces ~14%, antique ~18%), median over the last 7 days. Keep in step with config.js.
+drop function if exists public.top_shops(text);
 create or replace function public.top_shops(p_city text)
-returns table (shop text, area text, reports int, today int, median_making numeric, median_rate_22k numeric)
+returns table (shop text, area text, reports int, today int, median_making numeric, vs_usual numeric)
 language sql stable security definer set search_path = public as $$
   select min(q.shop) as shop,
          mode() within group (order by q.area) as area,
          count(*)::int as reports,
-         count(*) filter (where q.created_at::date = (now() at time zone 'Asia/Kolkata')::date)::int as today,
+         count(*) filter (where q.created_at >= date_trunc('day', now() at time zone 'Asia/Kolkata') at time zone 'Asia/Kolkata')::int as today,
          round(percentile_cont(0.5) within group (order by q.making_pct)::numeric, 1) as median_making,
-         round(percentile_cont(0.5) within group (order by q.rate_per_g / case q.purity when '24K' then 1 when '22K' then 0.916 else 0.75 end * 0.916)::numeric) as median_rate_22k
+         round(percentile_cont(0.5) within group (order by q.making_pct - case q.item when 'coin' then 2 when 'chain' then 6
+               when 'plain' then 10 when 'necklace' then 14 else 18 end)::numeric, 1) as vs_usual
   from public.quotes q
   where q.city = p_city and q.created_at > now() - interval '7 days'
   group by lower(q.shop)
-  order by median_making asc, reports desc
+  order by vs_usual asc, reports desc
   limit 3
 $$;
 

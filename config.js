@@ -2,8 +2,8 @@
 window.GOLD_TODAY = {
   // Supabase (free): turns on "Top 3 shops this week" and "Share your quote".
   // Leave both empty and the app still works (rate + negotiation), without the shop ranking.
-  SUPABASE_URL: "",       // e.g. "https://abcdxyz.supabase.co"
-  SUPABASE_ANON_KEY: "",  // the "anon public" key from Project Settings → API
+  SUPABASE_URL: "https://ytsdpookotzwttfyqedf.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0c2Rwb29rb3R6d3R0ZnlxZWRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzI5NDYsImV4cCI6MjExMTQwODk0Nn0.S9IA9W3USYxxG2cfPR2kNCEvUrQXvlolhjNGw8zmt1Q",  // public by design: can only add quotes and read the top-3 summary
 
   // India price = international price + import duty. Change when the Budget changes the duty.
   IMPORT_DUTY_PCT: 6,
