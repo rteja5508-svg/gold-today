@@ -5,6 +5,10 @@ window.GOLD_TODAY = {
   SUPABASE_URL: "https://ytsdpookotzwttfyqedf.supabase.co",
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0c2Rwb29rb3R6d3R0ZnlxZWRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzI5NDYsImV4cCI6MjExMTQwODk0Nn0.S9IA9W3USYxxG2cfPR2kNCEvUrQXvlolhjNGw8zmt1Q",  // public by design: can only add quotes and read the top-3 summary
 
+  // Google Places key (restricted to this website): turns on "Best-rated jewellers".
+  // Empty = the buttons open a Google Maps search instead (free, always works).
+  GOOGLE_PLACES_KEY: "AIzaSyBLzCvRhIZCPeBt65x8QQRaOyzCmogU-pY",
+
   // India price = international price + import duty. Change when the Budget changes the duty.
   IMPORT_DUTY_PCT: 6,
 

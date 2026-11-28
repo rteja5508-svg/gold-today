@@ -76,6 +76,10 @@
   .actions { display:grid; gap:10px; margin-top:16px; }
   .msg { font-size:14px; margin-top:8px; min-height:1.2em; }
   footer { margin-top:36px; font-size:12px; color:var(--muted); text-align:center; }
+  .stars { color:var(--gold); font-weight:700; }
+  .shop .go { margin-left:auto; flex:none; font-size:13px; font-weight:700; color:var(--navy); border:1px solid var(--line); border-radius:9999px; padding:7px 12px; text-decoration:none; }
+  .open { color:var(--ok); font-weight:600; } .closed { color:var(--red); font-weight:600; }
+  #gList .shop:first-child { margin-top:8px; }
   [hidden] { display:none !important; }
   @media (max-width:420px) { .grid2 { grid-template-columns:1fr; } h1 { font-size:26px; } }
   @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
@@ -102,9 +106,19 @@
     </div>
   </section>
 
+  <section id="gSec">
+    <div class="card">
+      <h2>Best-rated jewellers in <span id="gCityName"></span></h2>
+      <p class="note" style="margin:0 0 12px">Top 3 by Google rating, weighted by how many people reviewed them.</p>
+      <div class="grid2"><button class="btn ghost" id="gCity" type="button">Show top 3 in city</button><button class="btn ghost" id="gNear" type="button">Near me</button></div>
+      <div id="gList" aria-live="polite"></div>
+      <p class="note" id="gNote">Ratings from Google Maps.</p>
+    </div>
+  </section>
+
   <section id="topSec" hidden>
     <div class="card">
-      <h2>Top 3 shops in <span id="cityName"></span> this week</h2>
+      <h2>Lowest making charges in <span id="cityName"></span> this week</h2>
       <div id="top"><div class="empty">Loading…</div></div>
       <p class="note">Ranked by making charge compared with the usual for each item, from quotes buyers shared in the last 7 days. Shared anonymously by people using this app.</p>
     </div>
@@ -174,7 +188,7 @@
     </div>
   </section>
 
-  <footer>Rates are estimates from the international gold price plus import duty. Always confirm the shop's board rate. Free. Your inputs stay on your phone unless you share a quote.</footer>
+  <footer>Rates are estimates from the international gold price plus import duty. Shop ratings from Google Maps. Always confirm the shop's board rate. Free. Your inputs stay on your phone unless you share a quote.</footer>
 </main>
 <script>
 (() => {
@@ -193,7 +207,7 @@
   // ---------- city ----------
   $("city").innerHTML = CITIES.map((c) => `<option>${c}</option>`).join("");
   $("city").value = store.get("city") || "Hyderabad";
-  $("city").onchange = () => { store.set("city", $("city").value); loadTop(); };
+  $("city").onchange = () => { store.set("city", $("city").value); loadTop(); resetG(); };
   $("item").innerHTML = Object.entries(C.MAKING).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
   $("item").value = "plain";
   $("item").onchange = () => { if ($("item").value === "coin") $("purity").value = "24"; fillRate(); };
@@ -239,9 +253,10 @@
   async function loadTop() {
     $("cityName").textContent = $("city").value;
     if (!DB) return;
-    $("topSec").hidden = false; $("shareSec").hidden = !LAST;
+    $("shareSec").hidden = !LAST;
     try {
       TOP = await rpc("top_shops", { p_city: $("city").value });
+      $("topSec").hidden = !TOP.length;
       $("top").innerHTML = TOP.length ? TOP.map((s, i) => `<div class="shop"><div class="medal">${i + 1}</div><div>
           <div class="n">${esc(s.shop)}</div><div class="m">${s.area ? esc(s.area) + " · " : ""}${s.reports} quote${s.reports > 1 ? "s" : ""}${s.today ? ` · ${s.today} today` : ""}</div></div>
           <div class="pct">${(+s.median_making).toFixed(1)}%<small>${+s.vs_usual < 0 ? `${Math.abs(s.vs_usual).toFixed(1)}% below usual` : +s.vs_usual > 0 ? `${(+s.vs_usual).toFixed(1)}% above usual` : "usual making"}</small></div></div>`).join("")
@@ -250,6 +265,64 @@
       $("shopList").innerHTML = names.map((n) => `<option value="${esc(n.shop)}">`).join("");
     } catch { $("top").innerHTML = `<div class="empty">Couldn't load shops right now.</div>`; }
   }
+
+
+  // ---------- best-rated jewellers (Google Places, live per tap; nothing stored, per Google's terms) ----------
+  const GKEY = C.GOOGLE_PLACES_KEY || "";
+  const mapsSearch = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  function resetG() {
+    $("gCityName").textContent = $("city").value; $("gList").innerHTML = "";
+    $("gNote").innerHTML = "Ratings from Google Maps.";
+  }
+  function km(a, b) {
+    const R = 6371, r = Math.PI / 180, dLat = (b.latitude - a.latitude) * r, dLng = (b.longitude - a.longitude) * r;
+    const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.latitude * r) * Math.cos(b.latitude * r) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+  async function gSearch(here) {
+    const city = $("city").value;
+    const q = here ? "gold jewellery shop" : `gold jewellery shop in ${city}, India`;
+    if (!GKEY) { location.href = mapsSearch(here ? "gold jewellers near me" : q); return; }
+    $("gList").innerHTML = `<div class="empty">Finding the best-rated jewellers…</div>`;
+    const body = { textQuery: q, includedType: "jewelry_store", pageSize: 20, languageCode: "en", regionCode: "IN" };
+    if (here) body.locationBias = { circle: { center: here, radius: 5000 } };
+    try {
+      const r = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST",
+        headers: { "Content-Type": "application/json", "X-Goog-Api-Key": GKEY,
+          "X-Goog-FieldMask": "places.displayName,places.rating,places.userRatingCount,places.shortFormattedAddress,places.googleMapsUri,places.businessStatus,places.location,places.currentOpeningHours.openNow" },
+        body: JSON.stringify(body) });
+      if (!r.ok) throw Object.assign(new Error("google"), { status: r.status });
+      const d = await r.json();
+      const m = 150, prior = 4.2;   // a 4.9 with 12 reviews should not beat a 4.6 with 3,000
+      const notGold = /silver|pearl|imitation|artificial|fashion|covering|1\s*gram|one\s*gram|oxidi[sz]ed|beads|bangle\s*store|diamond\s*only|watch/i;
+      const list = (d.places || []).filter((p) => p.businessStatus === "OPERATIONAL" && p.rating && p.userRatingCount >= 25 && !notGold.test(p.displayName?.text || ""))
+        .map((p) => ({ ...p, score: (p.userRatingCount / (p.userRatingCount + m)) * p.rating + (m / (p.userRatingCount + m)) * prior,
+                       dist: here && p.location ? km(here, p.location) : null }))
+        .filter((p) => !here || p.dist <= 8)
+        .sort((a, b) => b.score - a.score).slice(0, 3);
+      if (!list.length) { $("gList").innerHTML = `<div class="empty">No well-reviewed jewellers found. <a href="${mapsSearch(q)}" target="_blank" rel="noopener">Search Google Maps</a></div>`; return; }
+      $("gList").innerHTML = list.map((p, i) => {
+        const open = p.currentOpeningHours ? (p.currentOpeningHours.openNow ? `<span class="open">Open now</span>` : `<span class="closed">Closed now</span>`) : "";
+        return `<div class="shop"><div class="medal">${i + 1}</div><div>
+          <div class="n">${esc(p.displayName?.text)}</div>
+          <div class="m"><span class="stars">★ ${p.rating.toFixed(1)}</span> · ${p.userRatingCount.toLocaleString("en-IN")} reviews${p.dist != null ? ` · ${p.dist.toFixed(1)} km` : ""}</div>
+          <div class="m">${esc(p.shortFormattedAddress || "")}${open ? " · " + open : ""}</div></div>
+          <a class="go" href="${esc(p.googleMapsUri)}" target="_blank" rel="noopener">Directions</a></div>`; }).join("");
+      $("gNote").innerHTML = `Ratings from Google Maps. Well rated means trusted, not cheapest: check the quote below before you pay.`;
+    } catch (e) {
+      $("gList").innerHTML = `<div class="empty">${e.status === 429 ? "Today's free lookups are used up." : "Couldn't load ratings right now."}
+        <a href="${mapsSearch(here ? "gold jewellers near me" : q)}" target="_blank" rel="noopener">Open Google Maps instead</a></div>`;
+    }
+  }
+  $("gCity").onclick = () => gSearch(null);
+  $("gNear").onclick = () => {
+    if (!navigator.geolocation) return gSearch(null);
+    $("gList").innerHTML = `<div class="empty">Getting your location…</div>`;
+    navigator.geolocation.getCurrentPosition((pos) => gSearch({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+      () => { $("gList").innerHTML = `<div class="empty">Location is off. Showing the whole city instead.</div>`; gSearch(null); },
+      { timeout: 10000, maximumAge: 600000 });
+  };
+  resetG();
 
   // ---------- negotiation ----------
   $("f").onsubmit = (e) => {
