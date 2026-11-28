@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Today · rate, best shops, what to say</title>
+<meta name="description" content="Today's gold rate, the 3 shops in your city with the lowest making charges this week, and what to say at the counter. Free.">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+  :root { --red:#FF4E45; --navy:#0D1B3E; --white:#FFFFFF; --bg:#F7F7FA; --muted:#5d6680; --line:#e3e5ee; --gold:#C9971C; --gold-soft:#FFF6DD;
+          --ok:#178a4c; --ok-soft:#E8F6EE; --warn:#B26A00; --warn-soft:#FFF3E0; --bad-soft:#FFECEB;
+          --shadow:0 6px 20px rgba(13,27,62,.08); --shadow-hi:0 12px 28px rgba(13,27,62,.14); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--navy); font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.5; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 72px; }
+  h1, h2 { font-family:Syne, sans-serif; font-weight:800; line-height:1.15; }
+  h1 { font-size:30px; }
+  h2 { font-size:20px; margin-bottom:12px; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--red); text-transform:uppercase; }
+  .lede { color:var(--muted); margin-top:6px; }
+  section { margin-top:24px; }
+  .card { background:var(--white); border-radius:16px; padding:18px 16px; box-shadow:var(--shadow); position:relative; overflow:hidden; transition:transform .15s, box-shadow .15s; }
+  .card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--red); }
+  .card:hover { transform:translateY(-2px); box-shadow:var(--shadow-hi); }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .sp { flex:1; }
+  select, input { font:inherit; color:var(--navy); background:var(--white); border:1px solid var(--line); border-radius:12px; padding:11px 12px; width:100%; }
+  select:focus, input:focus { outline:2px solid var(--navy); outline-offset:1px; border-color:transparent; }
+  label { display:grid; gap:6px; font-size:14px; font-weight:600; }
+  label small { font-weight:400; color:var(--muted); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .rates { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .rate { background:var(--gold-soft); border-radius:12px; padding:10px; text-align:center; }
+  .rate b { display:block; font-family:Syne, sans-serif; font-size:20px; color:var(--navy); }
+  .rate span { font-size:12px; color:var(--muted); }
+  .rate .k { font-size:13px; font-weight:700; color:var(--gold); }
+  .note { font-size:12px; color:var(--muted); margin-top:10px; }
+  .shop { display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
+  .shop:first-of-type { border-top:0; }
+  .medal { flex:none; width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:Syne; font-weight:800; }
+  .shop .n { font-weight:700; }
+  .shop .m { font-size:13px; color:var(--muted); }
+  .shop .pct { margin-left:auto; text-align:right; font-family:Syne; font-weight:800; font-size:20px; }
+  .shop .pct small { display:block; font-family:Inter; font-weight:500; font-size:11px; color:var(--muted); }
+  .empty { color:var(--muted); font-size:14px; padding:6px 0; }
+  .seg { display:flex; background:var(--bg); border:1px solid var(--line); border-radius:9999px; padding:3px; }
+  .seg button { flex:1; border:0; background:transparent; font:inherit; font-size:13px; font-weight:600; padding:7px 6px; border-radius:9999px; color:var(--muted); cursor:pointer; }
+  .seg button.on { background:var(--navy); color:#fff; }
+  details.more { margin-top:4px; }
+  details.more summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--muted); padding:6px 0; }
+  .btn { display:inline-block; font:inherit; font-weight:700; border-radius:9999px; padding:14px 22px; border:0; cursor:pointer; text-decoration:none; text-align:center; }
+  .btn.primary { background:var(--red); color:#fff; width:100%; font-size:17px; }
+  .btn.ghost { background:var(--white); color:var(--navy); border:1px solid var(--line); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .verdict { border-radius:14px; padding:14px; margin-bottom:14px; }
+  .verdict.ok { background:var(--ok-soft); } .verdict.warn { background:var(--warn-soft); } .verdict.bad { background:var(--bad-soft); }
+  .verdict h3 { font-family:Syne; font-size:22px; }
+  .verdict p { font-size:14px; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:6px 0 4px; }
+  th { text-align:right; font-size:11px; letter-spacing:.06em; color:var(--muted); padding:4px 0; }
+  th:first-child { text-align:left; }
+  td { padding:7px 0; border-top:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums; }
+  td:first-child { text-align:left; color:var(--muted); }
+  tr.tot td { font-weight:700; color:var(--navy); }
+  ol.points { padding-left:20px; display:grid; gap:12px; }
+  ol.points li b { display:block; }
+  ol.points .say { display:block; margin-top:4px; background:var(--bg); border-left:3px solid var(--navy); padding:8px 10px; border-radius:0 10px 10px 0; font-size:14px; }
+  ul.checks { list-style:none; display:grid; gap:8px; font-size:14px; }
+  ul.checks li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .actions { display:grid; gap:10px; margin-top:16px; }
+  .msg { font-size:14px; margin-top:8px; min-height:1.2em; }
+  footer { margin-top:36px; font-size:12px; color:var(--muted); text-align:center; }
+  [hidden] { display:none !important; }
+  @media (max-width:420px) { .grid2 { grid-template-columns:1fr; } h1 { font-size:26px; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Buying gold today?</div>
+    <h1>Know the rate, the best shops, and what to say.</h1>
+    <p class="lede">Check today's rate. See where buyers in your city got the lowest making charges this week. Type the shop's quote and get your negotiation points.</p>
+  </header>
+
+  <section>
+    <div class="card">
+      <div class="row"><h2 style="margin:0">Today's gold rate</h2><span class="sp"></span>
+        <select id="city" aria-label="Your city" style="width:auto;padding:8px 10px"></select></div>
+      <div class="rates" id="rates">
+        <div class="rate"><span class="k">24K</span><b id="r24">…</b><span>per gram</span></div>
+        <div class="rate"><span class="k">22K</span><b id="r22">…</b><span>per gram</span></div>
+        <div class="rate"><span class="k">18K</span><b id="r18">…</b><span>per gram</span></div>
+      </div>
+      <p class="note" id="rateNote">Loading today's rate…</p>
+    </div>
+  </section>
+
+  <section id="topSec" hidden>
+    <div class="card">
+      <h2>Top 3 shops in <span id="cityName"></span> this week</h2>
+      <div id="top"><div class="empty">Loading…</div></div>
+      <p class="note">Ranked by the lowest making charges buyers reported in the last 7 days. Shared anonymously by people using this app.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Got a quote? Check it.</h2>
+      <form id="f" novalidate>
+        <div style="display:grid;gap:14px">
+          <label>What are you buying?<select id="item"></select></label>
+          <div class="grid2">
+            <label>Purity<select id="purity"><option value="22">22K (jewellery)</option><option value="24">24K (coin / bar)</option><option value="18">18K</option></select></label>
+            <label>Gold weight <small>grams, without stones</small><input id="wt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="10"></label>
+          </div>
+          <label>Shop's gold rate <small>₹ per gram, from their board</small><input id="rate" type="number" inputmode="decimal" step="1" min="0"></label>
+          <label>Making charge they quoted
+            <div class="seg" id="unit" role="group" aria-label="Making charge unit">
+              <button type="button" data-u="pct" class="on">%</button><button type="button" data-u="pg">₹ per gram</button><button type="button" data-u="flat">₹ total</button>
+            </div>
+            <input id="mk" type="number" inputmode="decimal" step="0.01" min="0" placeholder="12"></label>
+          <details class="more"><summary>More: wastage, stones, total quoted (optional)</summary>
+            <div style="display:grid;gap:14px;margin-top:10px">
+              <label>Wastage / VA <small>% (only if charged separately)</small><input id="va" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0"></label>
+              <label>Stone charges <small>₹</small><input id="stones" type="number" inputmode="decimal" step="1" min="0" placeholder="0"></label>
+              <label>Total they quoted <small>₹ with GST</small><input id="quoted" type="number" inputmode="decimal" step="1" min="0"></label>
+            </div>
+          </details>
+          <button class="btn primary" type="submit">Get my negotiation points</button>
+          <div class="msg" id="fmsg" role="alert"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="out" hidden>
+    <div class="card">
+      <div id="verdict"></div>
+      <h2>Price breakdown</h2>
+      <table id="tbl"></table>
+      <h2 style="margin-top:22px">What to say at the counter</h2>
+      <ol class="points" id="points"></ol>
+      <h2 style="margin-top:22px">Before you pay</h2>
+      <ul class="checks">
+        <li>6-digit HUID hallmark on every piece. Check it in the BIS CARE app.</li>
+        <li>Bill shows net gold weight, rate, making and GST as separate lines.</li>
+        <li>GST is 3%. Nothing more on gold jewellery.</li>
+        <li>They weigh it in front of you. The scale starts at 0.00.</li>
+        <li>Ask the buyback and exchange deduction in writing.</li>
+      </ul>
+      <div class="actions">
+        <a class="btn ghost" id="wa" target="_blank" rel="noopener">Send these points to WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="shareSec" hidden>
+    <div class="card">
+      <h2>Help the next buyer</h2>
+      <p class="note" style="margin:0 0 12px">Share this shop's quote. Only the city, shop, item, rate and making % are saved. No name or number.</p>
+      <div style="display:grid;gap:12px">
+        <label>Shop name<input id="shop" list="shopList" maxlength="60" placeholder="e.g. Sri Lakshmi Jewellers"><datalist id="shopList"></datalist></label>
+        <label>Area <small>optional</small><input id="area" maxlength="40" placeholder="e.g. Ameerpet"></label>
+        <button class="btn ghost" id="shareBtn" type="button">Share quote anonymously</button>
+        <div class="msg" id="smsg" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Rates are estimates from the international gold price plus import duty. Always confirm the shop's board rate. Free. Your inputs stay on your phone unless you share a quote.</footer>
+</main>
+<script>
+(() => {
+  const C = window.GOLD_TODAY || {};
+  const $ = (id) => document.getElementById(id);
+  const inr = (n, d = 0) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem("gt-" + k)); } catch { return null; } },
+                  set(k, v) { try { localStorage.setItem("gt-" + k, JSON.stringify(v)); } catch {} } };
+  const CITIES = ["Agra","Ahmedabad","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Delhi","Guntur","Guwahati","Hyderabad",
+    "Indore","Jaipur","Kakinada","Kanpur","Kochi","Kolkata","Kozhikode","Lucknow","Madurai","Mangaluru","Mumbai","Mysuru","Nagpur","Nashik","Nellore",
+    "Noida","Patna","Pune","Raipur","Rajahmundry","Rajkot","Ranchi","Salem","Surat","Thiruvananthapuram","Thrissur","Tiruchirappalli","Tirupati",
+    "Vadodara","Varanasi","Vijayawada","Visakhapatnam","Warangal"];
+  const DB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? C.SUPABASE_URL.replace(/\/$/, "") : "";
+  let RATE24 = null, UNIT = "pct", LAST = null;
+
+  // ---------- city ----------
+  $("city").innerHTML = CITIES.map((c) => `<option>${c}</option>`).join("");
+  $("city").value = store.get("city") || "Hyderabad";
+  $("city").onchange = () => { store.set("city", $("city").value); loadTop(); };
+  $("item").innerHTML = Object.entries(C.MAKING).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
+  $("item").value = "plain";
+  $("item").onchange = () => { if ($("item").value === "coin") $("purity").value = "24"; fillRate(); };
+  $("purity").onchange = fillRate;
+  $("unit").onclick = (e) => { const u = e.target.dataset.u; if (!u) return; UNIT = u; [...$("unit").children].forEach((b) => b.classList.toggle("on", b === e.target));
+    $("mk").placeholder = u === "pct" ? "12" : u === "pg" ? "600" : "5000"; };
+
+  // ---------- today's rate (free feed, no key) ----------
+  async function loadRate() {
+    const urls = ["https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json",
+                  "https://latest.currency-api.pages.dev/v1/currencies/xau.json"];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) continue;
+        const d = await r.json(); const perOz = d?.xau?.inr; if (!perOz) continue;
+        const v = { r24: perOz / 31.1035 * (1 + C.IMPORT_DUTY_PCT / 100), date: d.date };
+        store.set("rate", v); return v;
+      } catch {}
+    }
+    return store.get("rate");
+  }
+  function showRate(v) {
+    if (!v) { $("rateNote").textContent = "Couldn't load today's rate. Type the shop's board rate below."; ["r24","r22","r18"].forEach((i) => $(i).textContent = "–"); return; }
+    RATE24 = v.r24;
+    $("r24").textContent = inr(v.r24); $("r22").textContent = inr(v.r24 * 0.916); $("r18").textContent = inr(v.r24 * 0.75);
+    const day = new Date(v.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    $("rateNote").textContent = `India estimate for ${day}, before 3% GST: international price + ${C.IMPORT_DUTY_PCT}% import duty. Shop boards in your city can differ by 1–2%.`;
+    fillRate();
+  }
+  function fillRate() {
+    if (!RATE24 || $("rate").dataset.touched) return;
+    $("rate").value = Math.round(RATE24 * (+$("purity").value === 24 ? 1 : +$("purity").value === 22 ? 0.916 : 0.75));
+  }
+  $("rate").oninput = () => { $("rate").dataset.touched = "1"; };
+
+  // ---------- top 3 shops (Supabase, optional) ----------
+  async function rpc(fn, body) {
+    const r = await fetch(`${DB}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: `Bearer ${C.SUPABASE_ANON_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(await r.text()); return r.json();
+  }
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let TOP = [];
+  async function loadTop() {
+    $("cityName").textContent = $("city").value;
+    if (!DB) return;
+    $("topSec").hidden = false; $("shareSec").hidden = !LAST;
+    try {
+      TOP = await rpc("top_shops", { p_city: $("city").value });
+      $("top").innerHTML = TOP.length ? TOP.map((s, i) => `<div class="shop"><div class="medal">${i + 1}</div><div>
+          <div class="n">${esc(s.shop)}</div><div class="m">${s.area ? esc(s.area) + " · " : ""}${s.reports} quote${s.reports > 1 ? "s" : ""}${s.today ? ` · ${s.today} today` : ""}</div></div>
+          <div class="pct">${(+s.median_making).toFixed(1)}%<small>making</small></div></div>`).join("")
+        : `<div class="empty">No quotes from ${esc($("city").value)} this week yet. Check a quote below and share it. You'll help the next buyer.</div>`;
+      const names = await rpc("shop_names", { p_city: $("city").value });
+      $("shopList").innerHTML = names.map((n) => `<option value="${esc(n.shop)}">`).join("");
+    } catch { $("top").innerHTML = `<div class="empty">Couldn't load shops right now.</div>`; }
+  }
+
+  // ---------- negotiation ----------
+  $("f").onsubmit = (e) => {
+    e.preventDefault();
+    const wt = +$("wt").value, rate = +$("rate").value, mk = +$("mk").value;
+    const va = +$("va").value || 0, stones = +$("stones").value || 0, quoted = +$("quoted").value || 0;
+    const item = $("item").value, M = C.MAKING[item], pur = +$("purity").value;
+    $("fmsg").textContent = "";
+    if (!(wt > 0 && wt < 2000)) return $("fmsg").textContent = "Enter the gold weight in grams.";
+    if (!(rate > 1000)) return $("fmsg").textContent = "Enter the shop's gold rate per gram.";
+    if (!($("mk").value !== "" && mk >= 0)) return $("fmsg").textContent = "Enter the making charge they quoted (0 if none).";
+    const gold = wt * rate;
+    const making = UNIT === "pct" ? gold * mk / 100 : UNIT === "pg" ? wt * mk : mk;
+    const vaAmt = gold * va / 100;
+    const effPct = (making + vaAmt) / gold * 100;
+    const theirs = (gold + making + vaAmt + stones) * 1.03;
+    const fairRate = RATE24 ? RATE24 * (pur === 24 ? 1 : pur === 22 ? 0.916 : 0.75) : rate;
+    const useRate = Math.min(rate, Math.round(fairRate * 1.01));     // ask for at most 1% over today's estimate
+    const fairGold = wt * useRate, fairMaking = fairGold * M.target / 100;
+    const fair = (fairGold + fairMaking + stones) * 1.03;
+    const save = Math.max(0, (quoted || theirs) - fair);
+    const best = TOP.length ? TOP[0] : null;
+
+    // verdict
+    const over = save / fair * 100;
+    const cls = over < 2 ? "ok" : over < 6 ? "warn" : "bad";
+    $("verdict").innerHTML = `<div class="verdict ${cls}"><h3>${cls === "ok" ? "Fair deal" : `You can save about ${inr(save)}`}</h3>
+      <p>${cls === "ok" ? "This quote is close to a fair price. Ask the checks below and buy." : `Fair price is about <b>${inr(fair)}</b>. Their quote works out to <b>${inr(quoted || theirs)}</b>.`}</p></div>`;
+
+    const rows = [["Gold value", gold, fairGold], ["Making + wastage", making + vaAmt, fairMaking]];
+    if (stones) rows.push(["Stones", stones, stones]);
+    rows.push(["GST 3%", (gold + making + vaAmt + stones) * 0.03, (fairGold + fairMaking + stones) * 0.03]);
+    $("tbl").innerHTML = `<tr><th></th><th>Their quote</th><th>Fair</th></tr>` +
+      rows.map(([k, a, b]) => `<tr><td>${k}</td><td>${inr(a)}</td><td>${inr(b)}</td></tr>`).join("") +
+      `<tr class="tot"><td>Total</td><td>${inr(quoted || theirs)}</td><td>${inr(fair)}</td></tr>`;
+
+    // points, biggest money first
+    const P = [];
+    if (RATE24 && rate > fairRate * 1.015) {
+      P.push([wt * (rate - useRate), `Their rate is ${inr(rate - fairRate)} per gram above today's ${pur}K estimate.`,
+        `"Today's ${pur}K rate is around ${inr(fairRate)}. Can you do ${inr(useRate)} per gram?"`]);
+    }
+    if (effPct > M.high) {
+      P.push([(effPct - M.target) / 100 * wt * rate, `Making is ${effPct.toFixed(1)}%. Usual for ${M.label.toLowerCase()} is ${M.low}–${M.high}%.`,
+        `"The usual making for this piece is around ${M.target}%. Can you do ${M.target}%?"`]);
+    } else if (effPct > M.target + 1) {
+      P.push([(effPct - M.target) / 100 * wt * rate, `Making is ${effPct.toFixed(1)}%: inside the usual ${M.low}–${M.high}%, with room to come down.`,
+        `"I'm ready to buy today if you make it ${M.target}%."`]);
+    }
+    if (UNIT !== "pct") P.push([0, `Their making works out to ${effPct.toFixed(1)}% of the gold value.`, `Compare shops in %, not ₹. It shows which quote is really lower.`]);
+    if (va > 0) P.push([0, "They charge wastage on top of making.", `"Please give me one making charge, all included. No separate wastage."`]);
+    if (best && +best.median_making + 0.5 < effPct) {
+      P.push([0, `${best.shop}${best.area ? ", " + best.area : ""} was quoted ${(+best.median_making).toFixed(1)}% making this week.`,
+        `"${best.shop} is giving ${(+best.median_making).toFixed(1)}% making. Can you match it?"`]);
+    }
+    if (stones) P.push([0, "There are stones in this piece.", `"Please weigh the gold without the stones. I'll pay the gold rate only on the gold."`]);
+    if (quoted && quoted > theirs * 1.01) P.push([quoted - theirs, `Their total is ${inr(quoted - theirs)} more than the parts add up to.`, `"Can you show me each charge separately? The total doesn't match."`]);
+    if (!P.length) P.push([0, "The rate and making are both fair.", `"I'm ready to buy now. Can you add a free coin or waive the hallmark charge?"`]);
+    P.sort((a, b) => b[0] - a[0]);
+    $("points").innerHTML = P.map(([amt, why, say]) => `<li><b>${esc(why)}${amt > 50 ? ` Saves about ${inr(amt * 1.03)}.` : ""}</b><span class="say">${esc(say)}</span></li>`).join("");
+
+    const text = `Gold quote check (${$("city").value})\nFair price: ${inr(fair)} | Their quote: ${inr(quoted || theirs)}\n\n` +
+      P.map(([, why, say], i) => `${i + 1}. ${why}\n   Say: ${say}`).join("\n") + `\n\nChecked with Gold Today: ${location.href.split("#")[0]}`;
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(text);
+
+    LAST = { city: $("city").value, item, purity: pur + "K", rate_per_g: Math.round(rate), making_pct: Math.round(effPct * 100) / 100, weight_g: Math.round(wt * 100) / 100 };
+    $("out").hidden = false; if (DB) { $("shareSec").hidden = false; $("smsg").textContent = ""; $("shareBtn").disabled = false; }
+    $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  $("shareBtn").onclick = async () => {
+    const shop = $("shop").value.trim().replace(/\s+/g, " "), area = $("area").value.trim().replace(/\s+/g, " ");
+    if (shop.length < 2) return $("smsg").textContent = "Type the shop name.";
+    $("shareBtn").disabled = true; $("smsg").textContent = "Sharing…";
+    try {
+      const r = await fetch(`${DB}/rest/v1/quotes`, { method: "POST", headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: `Bearer ${C.SUPABASE_ANON_KEY}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ ...LAST, shop, area: area || null }) });
+      if (!r.ok) throw new Error(await r.text());
+      $("smsg").textContent = "Thank you. Your quote is now helping buyers in " + LAST.city + ".";
+      loadTop();
+    } catch { $("shareBtn").disabled = false; $("smsg").textContent = "Couldn't share right now. Try again in a minute."; }
+  };
+
+  loadRate().then(showRate);
+  loadTop();
+})();
+</script>
+</body>
+</html>

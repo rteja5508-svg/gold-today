@@ -1,0 +1,3 @@
+{ "name": "Gold Today", "short_name": "Gold Today", "start_url": "./", "display": "standalone",
+  "background_color": "#F7F7FA", "theme_color": "#0D1B3E",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
