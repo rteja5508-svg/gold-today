@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gold Today · rate, best shops, what to say</title>
-<meta name="description" content="Today's gold rate, the 3 shops in your city with the lowest making charges this week, and what to say at the counter. Free.">
+<meta name="description" content="Today's gold rate, the best-rated jewellers in your city or near you, and what to say at the counter. Free.">
 <meta name="theme-color" content="#0D1B3E">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
   :root { --red:#FF4E45; --navy:#0D1B3E; --white:#FFFFFF; --bg:#F7F7FA; --muted:#5d6680; --line:#e3e5ee; --gold:#C9971C; --gold-soft:#FFF6DD;
@@ -19,7 +19,7 @@
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:var(--navy); font-family:Inter, system-ui, sans-serif; font-size:16px; line-height:1.5; }
   main { max-width:640px; margin:0 auto; padding:24px 16px 72px; }
-  h1, h2 { font-family:Syne, sans-serif; font-weight:800; line-height:1.15; }
+  h1, h2 { font-family:Poppins, sans-serif; font-weight:700; line-height:1.2; letter-spacing:-.01em; }
   h1 { font-size:30px; }
   h2 { font-size:20px; margin-bottom:12px; }
   .eyebrow { font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--red); text-transform:uppercase; }
@@ -37,16 +37,16 @@
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .rates { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
   .rate { background:var(--gold-soft); border-radius:12px; padding:10px; text-align:center; }
-  .rate b { display:block; font-family:Syne, sans-serif; font-size:20px; color:var(--navy); }
+  .rate b { display:block; font-family:Poppins, sans-serif; font-size:20px; color:var(--navy); }
   .rate span { font-size:12px; color:var(--muted); }
   .rate .k { font-size:13px; font-weight:700; color:var(--gold); }
   .note { font-size:12px; color:var(--muted); margin-top:10px; }
   .shop { display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); }
   .shop:first-of-type { border-top:0; }
-  .medal { flex:none; width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:Syne; font-weight:800; }
+  .medal { flex:none; width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-family:Poppins; font-weight:700; }
   .shop .n { font-weight:700; }
   .shop .m { font-size:13px; color:var(--muted); }
-  .shop .pct { margin-left:auto; text-align:right; font-family:Syne; font-weight:800; font-size:20px; }
+  .shop .pct { margin-left:auto; text-align:right; font-family:Poppins; font-weight:800; font-size:20px; }
   .shop .pct small { display:block; font-family:Inter; font-weight:500; font-size:11px; color:var(--muted); }
   .empty { color:var(--muted); font-size:14px; padding:6px 0; }
   .seg { display:flex; background:var(--bg); border:1px solid var(--line); border-radius:9999px; padding:3px; }
@@ -60,7 +60,7 @@
   .btn:disabled { opacity:.5; cursor:default; }
   .verdict { border-radius:14px; padding:14px; margin-bottom:14px; }
   .verdict.ok { background:var(--ok-soft); } .verdict.warn { background:var(--warn-soft); } .verdict.bad { background:var(--bad-soft); }
-  .verdict h3 { font-family:Syne; font-size:22px; }
+  .verdict h3 { font-family:Poppins; font-size:22px; }
   .verdict p { font-size:14px; margin-top:4px; }
   table { width:100%; border-collapse:collapse; font-size:14px; margin:6px 0 4px; }
   th { text-align:right; font-size:11px; letter-spacing:.06em; color:var(--muted); padding:4px 0; }
@@ -90,13 +90,12 @@
   <header>
     <div class="eyebrow">Buying gold today?</div>
     <h1>Know the rate, the best shops, and what to say.</h1>
-    <p class="lede">Check today's rate. See where buyers in your city got the lowest making charges this week. Type the shop's quote and get your negotiation points.</p>
+    <p class="lede">Check today's rate. Find the best-rated jewellers in your city or near you. Type the shop's quote and get your negotiation points.</p>
   </header>
 
   <section>
     <div class="card">
-      <div class="row"><h2 style="margin:0">Today's gold rate</h2><span class="sp"></span>
-        <select id="city" aria-label="Your city" style="width:auto;padding:8px 10px"></select></div>
+      <h2 style="margin:0">Today's gold rate in India</h2>
       <div class="rates" id="rates">
         <div class="rate"><span class="k">24K</span><b id="r24">…</b><span>per gram</span></div>
         <div class="rate"><span class="k">22K</span><b id="r22">…</b><span>per gram</span></div>
@@ -108,9 +107,10 @@
 
   <section id="gSec">
     <div class="card">
-      <h2>Best-rated jewellers in <span id="gCityName"></span></h2>
-      <p class="note" style="margin:0 0 12px">Top 3 by Google rating, weighted by how many people reviewed them.</p>
-      <div class="grid2"><button class="btn ghost" id="gCity" type="button">Show top 3 in city</button><button class="btn ghost" id="gNear" type="button">Near me</button></div>
+      <h2 id="gTitle">Find the 3 best jewellers</h2>
+      <p class="note" style="margin:0 0 12px">By Google rating, weighted by how many people reviewed them.</p>
+      <label>Your city<select id="city"></select></label>
+      <div class="grid2" style="margin-top:12px"><button class="btn primary" id="gCity" type="button" style="font-size:16px">Show top 3 in city</button><button class="btn ghost" id="gNear" type="button">Near me</button></div>
       <div id="gList" aria-live="polite"></div>
       <p class="note" id="gNote">Ratings from Google Maps.</p>
     </div>
@@ -197,10 +197,13 @@
   const inr = (n, d = 0) => "₹" + Number(n).toLocaleString("en-IN", { maximumFractionDigits: d, minimumFractionDigits: d });
   const store = { get(k) { try { return JSON.parse(localStorage.getItem("gt-" + k)); } catch { return null; } },
                   set(k, v) { try { localStorage.setItem("gt-" + k, JSON.stringify(v)); } catch {} } };
-  const CITIES = ["Agra","Ahmedabad","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Delhi","Guntur","Guwahati","Hyderabad",
-    "Indore","Jaipur","Kakinada","Kanpur","Kochi","Kolkata","Kozhikode","Lucknow","Madurai","Mangaluru","Mumbai","Mysuru","Nagpur","Nashik","Nellore",
-    "Noida","Patna","Pune","Raipur","Rajahmundry","Rajkot","Ranchi","Salem","Surat","Thiruvananthapuram","Thrissur","Tiruchirappalli","Tirupati",
-    "Vadodara","Varanasi","Vijayawada","Visakhapatnam","Warangal"];
+  const CITIES = [
+    "Agra","Ahmedabad","Amritsar","Anantapur","Aurangabad","Belagavi","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore",
+    "Dehradun","Delhi","Eluru","Goa","Guntur","Guwahati","Gwalior","Hubballi","Hyderabad","Indore","Jabalpur","Jaipur","Jalandhar","Jodhpur","Kadapa",
+    "Kakinada","Kanpur","Karimnagar","Khammam","Kochi","Kolkata","Kozhikode","Kurnool","Lucknow","Ludhiana","Madurai","Mahbubnagar","Mangaluru",
+    "Meerut","Mumbai","Mysuru","Nagpur","Nalgonda","Nashik","Nellore","Nizamabad","Noida","Ongole","Patna","Prayagraj","Pune","Raipur","Rajahmundry",
+    "Rajkot","Ranchi","Salem","Siddipet","Srikakulam","Surat","Thiruvananthapuram","Thrissur","Tiruchirappalli","Tirupati","Udaipur","Vadodara",
+    "Varanasi","Vijayawada","Visakhapatnam","Vizianagaram","Warangal"];
   const DB = C.SUPABASE_URL && C.SUPABASE_ANON_KEY ? C.SUPABASE_URL.replace(/\/$/, "") : "";
   let RATE24 = null, UNIT = "pct", LAST = null;
 
@@ -271,7 +274,7 @@
   const GKEY = C.GOOGLE_PLACES_KEY || "";
   const mapsSearch = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   function resetG() {
-    $("gCityName").textContent = $("city").value; $("gList").innerHTML = "";
+    $("gTitle").textContent = "Find the 3 best jewellers"; $("gList").innerHTML = "";
     $("gNote").innerHTML = "Ratings from Google Maps.";
   }
   function km(a, b) {
@@ -308,6 +311,7 @@
           <div class="m"><span class="stars">★ ${p.rating.toFixed(1)}</span> · ${p.userRatingCount.toLocaleString("en-IN")} reviews${p.dist != null ? ` · ${p.dist.toFixed(1)} km` : ""}</div>
           <div class="m">${esc(p.shortFormattedAddress || "")}${open ? " · " + open : ""}</div></div>
           <a class="go" href="${esc(p.googleMapsUri)}" target="_blank" rel="noopener">Directions</a></div>`; }).join("");
+      $("gTitle").textContent = here ? "Best-rated jewellers near you" : `Best-rated jewellers in ${city}`;
       $("gNote").innerHTML = `Ratings from Google Maps. Well rated means trusted, not cheapest: check the quote below before you pay.`;
     } catch (e) {
       $("gList").innerHTML = `<div class="empty">${e.status === 429 ? "Today's free lookups are used up." : "Couldn't load ratings right now."}
